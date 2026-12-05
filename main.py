@@ -15,6 +15,9 @@ def main() -> int:
     if not LINE or not LINE.strip():
         print("error: entry line is blank", file=sys.stderr)
         return 1
+    if LINE != LINE.strip():
+        print("error: entry line has leading or trailing whitespace", file=sys.stderr)
+        return 1
     if "\n" in LINE or "\r" in LINE:
         print("error: entry line must be a single line", file=sys.stderr)
         return 1
